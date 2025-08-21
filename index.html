@@ -1,0 +1,1014 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebube Cakes & Confectionery</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Slick Carousel CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+
+  <style>
+    :root {
+      --gold: #b8860b;
+      --gold-light: #daa520;
+      --dark: #222;
+      --white: #fff;
+    }
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.5;
+      color: var(--dark);
+      background: var(--white);
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.4rem 0;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      background: var(--white);
+      padding: 1rem 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    header nav ul li a {
+      color: var(--gold);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    header nav ul li a:hover {
+      color: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    /* Responsive Navigation */
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: var(--gold);
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+
+    @media (max-width:900px) {
+      .container {
+        width: 98%;
+        padding: 0.7rem 0;
+      }
+    }
+
+    @media (max-width:768px) {
+      header nav {
+        position: relative;
+      }
+
+      header nav ul {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: var(--white);
+        width: 220px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        display: none;
+        gap: 1rem;
+        padding: 1rem 0;
+        z-index: 999;
+      }
+
+      header nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 75vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--dark);
+      background: url('https://cakesandcream.ng/wp-content/uploads/2024/02/20221110_124849-300x300.jpg') no-repeat center center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 1rem 2rem;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero a {
+      padding: 0.8rem 2rem;
+      background: var(--gold);
+      color: var(--white);
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .hero a:hover {
+      background: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      position: relative;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+      position: relative;
+    }
+
+    section h2::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0.5rem auto 0 auto;
+      border-radius: 5px;
+    }
+
+    section p {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 1.5rem auto;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    /* About */
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .about .text {
+      flex: 1;
+    }
+
+    @media(max-width:768px) {
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Product Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs button {
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--gold);
+      background: var(--white);
+      color: var(--gold);
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filter-tabs button.active,
+    .filter-tabs button:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    /* Product Cards */
+    .portfolio-card {
+      background: var(--white);
+      padding: 0.8rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      color: var(--dark);
+      border: 2px solid #eee;
+    }
+
+    .portfolio-card img {
+      border-radius: 15px;
+      margin-bottom: 0.5rem;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+      border-color: var(--gold);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin: 0.3rem 0;
+    }
+
+    .portfolio-card .order-now {
+      display: inline-block;
+      margin-top: 0.3rem;
+      background: var(--gold);
+      color: var(--white);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .portfolio-card .order-now:hover {
+      background: var(--gold-light);
+    }
+
+    /* Services */
+    .card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .card h3 {
+      margin-bottom: 0.8rem;
+      color: var(--gold);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Testimonials */
+    #testimonials {
+      background: #f9f9f9;
+    }
+
+    .testimonial-slider {
+      margin-top: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--white);
+      padding: 1rem;
+      border-radius: 20px;
+      margin: 0 0.5rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      color: var(--dark);
+      transition: 0.3s;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-3px);
+    }
+
+    .testimonial p {
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonial strong {
+      color: var(--gold);
+    }
+
+    .testimonial img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 0.8rem;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .slick-dots li button:before {
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    /* Contact */
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    input,
+    textarea {
+      padding: 0.8rem;
+      border: 1px solid var(--gold);
+      border-radius: 15px;
+      width: 100%;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold-light);
+      box-shadow: 0 0 8px rgba(218, 165, 32, 0.3);
+    }
+
+    button {
+      padding: 0.8rem;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    /* Connect With Us */
+    .connect {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .social a {
+      margin: 0 0.5rem;
+      color: var(--gold);
+      font-size: 1.4rem;
+      transition: 0.3s;
+    }
+
+    .social a:hover {
+      color: var(--gold-light);
+      transform: scale(1.2);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      background: var(--white);
+      color: var(--gold);
+    }
+
+    /* Floating Button */
+    .order-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background: var(--gold-light);
+      transform: scale(1.05);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:900px) {
+      .about {
+        gap: 0.7rem;
+      }
+
+      .profile-pic {
+        width: 80px;
+        height: 80px;
+      }
+
+      .hero-content {
+        padding: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      section h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width:768px) {
+      section {
+        padding: 3rem 0;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <h2>Ebube Cakes & Confectionery</h2>
+        <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content" data-aos="fade-up">
+      <h1>Creating Sweet Memories, One Cake at a Time</h1>
+      <p>Professional Cake Designer · Custom Cakes · Celebrating Every Occasion</p>
+      <a href="#contact">Order Your Cake</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" data-aos="fade-right">
+    <div class="container about">
+      <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" alt="Profile" class="profile-pic"
+        loading="lazy" />
+      <div class="text">
+        <h2>About Me</h2>
+        <p>I am a professional cake businesswoman with years of experience creating stunning cakes for weddings,
+          birthdays, and special occasions. My mission is to bring your sweetest visions to life with creativity and
+          precision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid with Tabs -->
+  <section id="portfolio" data-aos="fade-up">
+    <h2>Popular Products</h2>
+
+    <!-- FIXED: 'All Products' now uses data-filter="all" -->
+    <div class="filter-tabs">
+      <button class="active" data-filter="all">All Products</button>
+      <button data-filter="birthday">Birthdays</button>
+      <button data-filter="classic">Classic Cakes</button>
+      <button data-filter="express">Express Cakes</button>
+    </div>
+
+    <div class="container grid">
+      <div class="portfolio-card" data-category="popular express">
+        <a href="#"><img src="https://cakesandcream.ng/wp-content/uploads/2023/11/l6-300x300.jpg" alt="Brown Ombre"
+            loading="lazy"></a>
+        <div class="info-row"><span>Brown Ombre</span><span>₦12,000</span></div>
+        <a href="#contact" class="order-now">Order Now</a>
+      </div>
+
+      <div class="portfolio-card" data-category="classic popular">
+        <a href="#"><img src="https://cakesandcream.ng/wp-content/uploads/2024/09/DESSERT1-300x300.jpg"
+            alt="Chocolate Cream Cake" loading="lazy"></a>
+        <div class="info-row"><span>Chocolate Cream Cake</span><span>₦15,000</span></div>
+        <a href="#contact" class="order-now">Order Now</a>
+      </div>
+
+      <div class="portfolio-card" data-category="birthday popular">
+        <a href="#"><img src="https://cakesandcream.ng/wp-content/uploads/2023/07/B87-scaled-300x300.jpg"
+            alt="Fortnite Characters" loading="lazy"></a>
+        <div class="info-row"><span>Fortnite Characters</span><span>₦18,000</span></div>
+        <a href="#contact" class="order-now">Order Now</a>
+      </div>
+
+      <div class="portfolio-card" data-category="express">
+        <a href="#"><img src="https://cakesandcream.ng/wp-content/uploads/2023/11/green_stalks_1-300x300.png"
+            alt="Green Stalks" loading="lazy"></a>
+        <div class="info-row"><span>Green Stalks</span><span>₦13,500</span></div>
+        <a href="#contact" class="order-now">Order Now</a>
+      </div>
+
+      <div class="portfolio-card" data-category="classic">
+        <a href="#"><img src="https://cakesandcream.ng/wp-content/uploads/2023/12/B24-1-300x300.jpg" alt="Tiara"
+            loading="lazy"></a>
+        <div class="info-row"><span>Tiara</span><span>₦17,500</span></div>
+        <a href="#contact" class="order-now">Order Now</a>
+      </div>
+
+      <div class="portfolio-card" data-category="birthday">
+        <a href="#"><img src="https://cakesandcream.ng/wp-content/uploads/2024/02/20221110_124849-300x300.jpg"
+            alt="Sunshine" loading="lazy"></a>
+        <div class="info-row"><span>Sunshine</span><span>₦14,000</span></div>
+        <a href="#contact" class="order-now">Order Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Professional Testimonial Slider (Gold Theme, 10 items, no numbers) -->
+  <section id="testimonials" data-aos="fade-up" style="background:#fff; padding:60px 20px; text-align:center;">
+    <h2 style="color:#c5a100; font-size:2rem; margin-bottom:40px;">What Our Customers Say</h2>
+
+    <div class="eb-slider" data-autoplay="true" data-interval="5000">
+      <button class="eb-arrow eb-prev" aria-label="Previous testimonial" type="button">‹</button>
+
+      <div class="eb-viewport">
+        <div class="eb-track">
+          <!-- 10 Slides -->
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jane Doe" loading="lazy">
+            <p>"The cake was absolutely perfect and delicious! Everyone at the party loved it!"</p>
+            <strong>- Jane Doe</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Emily R." loading="lazy">
+            <p>"I learned so much at the cake decorating workshop. Highly recommend!"</p>
+            <strong>- Emily R.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Chinedu O." loading="lazy">
+            <p>"Ebube Cakes made our wedding unforgettable with their amazing cake!"</p>
+            <strong>- Chinedu O.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Grace K." loading="lazy">
+            <p>"The birthday cake was stunning! The design and taste were both out of this world."</p>
+            <strong>- Grace K.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/men/17.jpg" alt="David M." loading="lazy">
+            <p>"Professional service and delicious cakes. I’ll definitely be ordering again."</p>
+            <strong>- David M.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/women/25.jpg" alt="Sophia B." loading="lazy">
+            <p>"I attended their cake class and now I can bake confidently. Worth every moment!"</p>
+            <strong>- Sophia B.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/men/83.jpg" alt="Michael T." loading="lazy">
+            <p>"The cupcakes were heavenly! Soft, creamy, and full of flavor."</p>
+            <strong>- Michael T.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/women/5.jpg" alt="Amaka L." loading="lazy">
+            <p>"Ebube Cakes never disappoint. My go-to bakery for all occasions."</p>
+            <strong>- Amaka L.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Henry W." loading="lazy">
+            <p>"Fast delivery, excellent packaging, and the taste is top-notch."</p>
+            <strong>- Henry W.</strong>
+          </div>
+          <div class="eb-slide">
+            <img src="https://randomuser.me/api/portraits/women/9.jpg" alt="Chioma N." loading="lazy">
+            <p>"Beautiful and delicious! I recommend them to everyone."</p>
+            <strong>- Chioma N.</strong>
+          </div>
+        </div>
+      </div>
+
+      <button class="eb-arrow eb-next" aria-label="Next testimonial" type="button">›</button>
+    </div>
+  </section>
+
+  <style>
+    /* === Scoped styles so nothing conflicts === */
+    #testimonials .eb-slider {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    #testimonials .eb-viewport {
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fdfdfd;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    #testimonials .eb-track {
+      display: flex;
+      will-change: transform;
+      transition: transform 0.6s ease;
+    }
+
+    #testimonials .eb-slide {
+      flex: 0 0 100%;
+      padding: 42px 22px;
+      text-align: center;
+    }
+
+    #testimonials .eb-slide img {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      margin-bottom: 14px;
+      object-fit: cover;
+      border: 3px solid #c5a100;
+      /* gold ring */
+    }
+
+    #testimonials .eb-slide p {
+      font-style: italic;
+      color: #444;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin: 0 auto;
+      max-width: 560px;
+    }
+
+    #testimonials .eb-slide strong {
+      display: block;
+      margin-top: 14px;
+      color: #c5a100;
+      font-size: 1.04rem;
+    }
+
+    /* Arrows */
+    #testimonials .eb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #c5a100;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      line-height: 1;
+      box-shadow: 0 8px 18px rgba(197, 161, 0, 0.35);
+      transition: transform .2s ease, opacity .2s ease, background .2s ease;
+    }
+
+    #testimonials .eb-arrow:hover {
+      transform: translateY(-50%) scale(1.07);
+      background: #d9b300;
+    }
+
+    #testimonials .eb-prev {
+      left: -18px;
+    }
+
+    #testimonials .eb-next {
+      right: -18px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 768px) {
+      #testimonials .eb-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+      }
+
+      #testimonials .eb-prev {
+        left: -10px;
+      }
+
+      #testimonials .eb-next {
+        right: -10px;
+      }
+
+      #testimonials .eb-slide {
+        padding: 34px 18px;
+      }
+    }
+  </style>
+
+  <script>
+    // === Lightweight, conflict-free carousel (no jQuery needed) ===
+    document.addEventListener('DOMContentLoaded', function () {
+      const root = document.querySelector('#testimonials .eb-slider');
+      if (!root) return;
+
+      const viewport = root.querySelector('.eb-viewport');
+      const track = root.querySelector('.eb-track');
+      const slides = Array.from(track.children);
+
+      // Guard: need at least 1 slide
+      if (slides.length === 0) return;
+
+      // Clone first and last for seamless loop
+      const firstClone = slides[0].cloneNode(true);
+      const lastClone = slides[slides.length - 1].cloneNode(true);
+      track.insertBefore(lastClone, slides[0]);
+      track.appendChild(firstClone);
+
+      let currentIndex = 1; // start at first real slide
+      const total = slides.length;
+      let width = viewport.clientWidth;
+
+      function setPosition(noAnimate = false) {
+        if (noAnimate) track.style.transition = 'none';
+        track.style.transform = `translateX(-${currentIndex * width}px)`;
+        if (noAnimate) requestAnimationFrame(() => track.style.transition = 'transform 0.6s ease');
+      }
+
+      // On resize, recalc width and snap
+      window.addEventListener('resize', () => {
+        width = viewport.clientWidth;
+        setPosition(true);
+      });
+
+      // Init width-based positioning
+      setPosition(true);
+
+      // After each transition, if we're at a clone, jump to real without animation
+      track.addEventListener('transitionend', () => {
+        if (currentIndex === 0) { // jumped to lastClone -> go to last real
+          currentIndex = total;
+          setPosition(true);
+        }
+        if (currentIndex === total + 1) { // jumped to firstClone -> go to first real
+          currentIndex = 1;
+          setPosition(true);
+        }
+      });
+
+      // Controls
+      const prevBtn = root.querySelector('.eb-prev');
+      const nextBtn = root.querySelector('.eb-next');
+
+      function next() { currentIndex++; setPosition(); }
+      function prev() { currentIndex--; setPosition(); }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      // Autoplay
+      const autoplay = root.getAttribute('data-autoplay') === 'true';
+      const interval = parseInt(root.getAttribute('data-interval') || '5000', 10);
+      let timer = null;
+
+      function start() { if (autoplay) { stop(); timer = setInterval(next, interval); } }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+      // Pause on hover/focus (desktop)
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', start);
+
+      // Touch swipe (mobile)
+      let startX = 0, isSwiping = false;
+      viewport.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX; isSwiping = true; stop();
+      }, { passive: true });
+      viewport.addEventListener('touchmove', (e) => {
+        if (!isSwiping) return;
+        const dx = e.touches[0].clientX - startX;
+        track.style.transition = 'none';
+        track.style.transform = `translateX(-${currentIndex * width - dx}px)`;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        track.style.transition = 'transform 0.6s ease';
+        const dx = e.changedTouches[0].clientX - startX;
+        const threshold = width * 0.2; // 20% swipe to change
+        if (dx > threshold) prev();
+        else if (dx < -threshold) next();
+        else setPosition(); // snap back
+        isSwiping = false; start();
+      });
+
+      // Kick off autoplay
+      start();
+
+      // Ensure initial position after images load (prevents tiny jumps)
+      window.addEventListener('load', () => { width = viewport.clientWidth; setPosition(true); });
+    });
+  </script>
+
+
+
+
+  <!-- Contact -->
+  <section id="contact" data-aos="fade-up">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Connect With Us -->
+    <div class="connect">
+      <h3>Connect With Us</h3>
+      <div class="social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Button -->
+  <a href="https://wa.me/2347042438455" target="_blank" class="order-btn">Chat Us</a>
+  <style>
+    .order-btn {
+      display: inline-block;
+      background: #c5a100;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .order-btn:hover {
+      background: #a88400;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+
+
+  <!-- Footer -->
+  <footer>&copy; 2025 Ebube Cakes & Confectionery. All Rights Reserved.</footer>
+
+  <!-- Scripts (order matters) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // AOS
+    AOS.init({ duration: 1000, once: true });
+
+    // Slick Testimonials
+    $(function () {
+      $('.testimonial-slider').slick({
+        dots: true,
+        infinite: true,
+        speed: 800,
+        slidesToShow: 1,
+        adaptiveHeight: true,
+        autoplay: true,
+        autoplaySpeed: 4000,
+        arrows: false
+      });
+
+      // Mobile menu toggle
+      $('.menu-toggle').on('click', function () {
+        $('header nav ul').toggleClass('active');
+      });
+
+      // Product filter (FIXED: proper 'all' handling)
+      $('.filter-tabs button').on('click', function () {
+        var filter = $(this).attr('data-filter');
+        $('.filter-tabs button').removeClass('active');
+        $(this).addClass('active');
+
+        if (filter === 'all') {
+          $('.portfolio-card').show();
+        } else {
+          $('.portfolio-card').hide().filter(function () {
+            var cats = $(this).data('category');
+            return cats && cats.includes(filter);
+          }).show();
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
